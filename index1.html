@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>only For My Bestie</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-pink:#ffd6e8;
+      --card-pink:#ffb6d5;
+      --accent:#ff6fa3;
+      --white: #fff;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Poppins',system-ui,Segoe UI,Arial;}
+
+    /* heart tiled SVG background (mobile-friendly) */
+    body{
+      background-color:var(--bg-pink);
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><text x='2' y='44' font-size='44' fill='%23ff90bf' opacity='0.18'>&#10084;</text></svg>");
+      background-repeat:repeat;
+      -webkit-font-smoothing:antialiased;
+      display:flex;align-items:center;justify-content:center;padding:24px;
+    }
+
+    .wrap{width:100%;max-width:420px;background:linear-gradient(180deg, rgba(255,255,255,0.35), rgba(255,255,255,0.12));border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,0.12);backdrop-filter: blur(6px);} 
+
+    .hero{display:flex;flex-direction:column;align-items:center;text-align:center}
+    .heart{font-size:60px;margin-bottom:8px;transform:translateY(2px);}
+    h1{font-size:20px;margin:6px 0 8px;color:#6b1030}
+    p.lead{margin:0 0 18px;color:#5a112b;font-size:14px;line-height:1.35}
+
+    .message{background:var(--white);padding:14px;border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.6);margin-bottom:18px}
+    textarea{width:100%;min-height:110px;border:1px solid rgba(0,0,0,0.06);border-radius:10px;padding:12px;font-size:14px;resize:none;font-family:inherit}
+
+    .btn-row{display:flex;gap:12px;justify-content:center}
+    .btn{flex:1;padding:12px 10px;border-radius:12px;border:0;font-weight:600;font-size:15px;cursor:pointer}
+    .btn-yes{background:linear-gradient(90deg,var(--accent),#ff4a86);color:var(--white)}
+    .btn-no{background:transparent;border:2px solid rgba(107,16,48,0.14);color:#6b1030}
+
+    /* small footer note */
+    .note{font-size:12px;color:#6b1030;margin-top:14px;text-align:center}
+
+    /* pages */
+    .page{display:none}
+    .page.active{display:block}
+
+    /* thankyou / apology styles */
+    .big-emoji{font-size:64px;margin-bottom:6px}
+    .page-card{padding:26px;border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));box-shadow:0 12px 30px rgba(0,0,0,0.08);text-align:center}
+
+    /* responsive text sizes */
+    @media(min-width:480px){h1{font-size:22px}.heart{font-size:72px}.big-emoji{font-size:84px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Main apology card (page 1) -->
+    <div id="page-main" class="page active">
+      <div class="hero">
+        <div class="heart">❤</div>
+        <h1>Me ketliy vaar tane hurt kari che, please ek moko aapi de ne yrr🥺.</h1>
+        <p class="lead">ha khabar che hamda thi tare mari sathe vaat nai karvi pan tu mane ignore na kar please, tare je kai pan problem hoy to mane shrare kar.ane nichena box ma je kai pan kevu hoy e share kar</p>
+      </div>
+
+      <div class="message">
+        <textarea id="messageInput" maxlength="350" placeholder=""></textarea>
+      </div>
+
+      <div style="text-align:center;margin-bottom:12px">
+        <div style="font-weight:600;color:#6b1030;margin-bottom:8px">su tu mane maaf karine ek chance aapis?</div>
+        <div class="btn-row">
+          <button class="btn btn-yes" id="btnYes">Yes ❤️</button>
+          <button class="btn btn-no" id="btnNo">No 💔</button>
+        </div>
+      </div>
+
+      <div class="note"></div>
+    </div>
+
+    <!-- Thank you page (page 2) -->
+    <div id="page-thanks" class="page">
+      <div class="page-card">
+        <div class="big-emoji">🎉</div>
+        <h2>Thank you! chaki❤️</h2>
+        <p style="color:#6b1030">hu promise karu ke have pachi aavi bhul nai thay,ane tu jem kais emj karis.</p>
+        <div style="margin-top:18px">
+          <button class="btn btn-yes" id="backBtnYes">Back</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Apology page (page 3) -->
+    <div id="page-apology" class="page">
+      <div class="page-card">
+        <div class="big-emoji">🙏</div>
+        <h2>I'm Sorry</h2>
+        <p style="color:#6b1030">mane sache afsos thay, hu promise karu ke sudhari jais, please mari ek bhul ni aavdi moti saja na aap.</p>
+        <div style="margin-top:18px">
+          <button class="btn btn-no" id="backBtnNo">Back</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const btnYes = document.getElementById('btnYes');
+    const btnNo = document.getElementById('btnNo');
+    const pageMain = document.getElementById('page-main');
+    const pageThanks = document.getElementById('page-thanks');
+    const pageApology = document.getElementById('page-apology');
+    const backBtnYes = document.getElementById('backBtnYes');
+    const backBtnNo = document.getElementById('backBtnNo');
+    const messageInput = document.getElementById('messageInput');
+
+    function show(page){
+      [pageMain,pageThanks,pageApology].forEach(p => p.classList.remove('active'));
+      page.classList.add('active');
+      // small smooth scroll to top for mobile
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    btnYes.addEventListener('click', ()=>{
+      // store a small message — we can show it on thank-you page if needed
+      const msg = messageInput.value.trim();
+      if(msg) {
+        // personalize thanks page brief line
+        pageThanks.querySelector('p').textContent = 'hu promise karu ke have pachi aavi bhul nai thay,ane tu jem kais emj karis.';
+      } else {
+        pageThanks.querySelector('p').textContent = 'hu promise karu ke have pachi aavi bhul nai thay,ane tu jem kais emj karis.';
+      }
+      show(pageThanks);
+    });
+
+    btnNo.addEventListener('click', ()=>{
+      const msg = messageInput.value.trim();
+      if(msg){
+        pageApology.querySelector('p').textContent = 'mane sache afsos thay, hu promise karu ke sudhari jais, please mari ek bhul ni aavdi moti saja na aap.';
+      } else {
+        pageApology.querySelector('p').textContent = 'mane sache afsos thay, hu promise karu ke sudhari jais, please mari ek bhul ni aavdi moti saja na aap.';
+      }
+      show(pageApology);
+    });
+
+    backBtnYes.addEventListener('click', ()=> show(pageMain));
+    backBtnNo.addEventListener('click', ()=> show(pageMain));
+  </script>
+</body>
+</html>
